@@ -2,7 +2,7 @@
   <img src="Q-Matrix-Logo.png" alt="Q-Matrix Logo" width="600">
 </p>
 
-# qmatrix
+# Q-Matrix
 
 **Quantum Fuzzy Sets and the Q-Matrix Framework**
 
