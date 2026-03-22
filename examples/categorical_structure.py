@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Categorical Structure: Morphisms in QFS (Section 9).
+Categorical Structure: Morphisms in QFS.
 
 Demonstrates:
 - Constructing QFS morphisms (f, Φ)
 - Verifying the morphism condition Φ(μ_X(x)) = μ_Y(f(x))
-- Composition (Proposition 1)
-- Dagger of isomorphisms (Lemma 1, Proposition 3)
-- Tensor product (Proposition 2)
+- Composition of morphisms
+- Dagger of isomorphisms (unitary channels only)
+- Tensor product of QFS objects and morphisms
 """
 
 import numpy as np
@@ -49,7 +49,7 @@ def main():
     print(f"  (m†)† == m: {m_dag.dagger().set_map == m.set_map}")
 
     # --- Composition: m† ∘ m should be identity ---
-    print("\n--- Composition (Proposition 1) ---\n")
+    print("\n--- Composition ---\n")
     m_id = m_dag.compose(m)
     print(f"  m† ∘ m maps: {m_id.set_map}")
     print(f"  Channel is identity: {m_id.channel.is_unitary()}")
@@ -67,8 +67,8 @@ def main():
     m2 = m.compose(mid)
     print(f"  m ∘ id = m: maps agree = {m2.set_map == m.set_map}")
 
-    # --- Tensor product (Proposition 2) ---
-    print("\n--- Tensor Product (Proposition 2) ---\n")
+    # --- Tensor product ---
+    print("\n--- Tensor Product ---\n")
 
     a = QuantumFuzzySet({"0": rho_0, "1": rho_1})
     b = QuantumFuzzySet({"0": rho_0, "1": rho_1})

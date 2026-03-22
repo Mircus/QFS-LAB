@@ -2,14 +2,14 @@
 qmatrix.categorical
 ===================
 
-Categorical structure of Quantum Fuzzy Sets (Section 9 of the paper).
+Categorical structure of Quantum Fuzzy Sets.
 
 Implements:
 - QFSMorphism: morphisms (f, Φ) in the category QFS
 - Composition, identity, tensor product
 - Dagger on isomorphisms (unitary channels only)
 - Classicality diagnostics via pairwise commutativity
-- Decoherence channel and induced classical collapse
+- Decoherence channel and induced classical reduction
 """
 
 import numpy as np
@@ -110,10 +110,10 @@ class QuantumChannel:
                 and np.allclose(U.conj().T @ U, np.eye(self._input_dim), atol=atol))
 
     def inverse(self) -> "QuantumChannel":
-        """Inverse channel (only for unitary channels, per Lemma 1)."""
+        """Inverse channel (defined only for unitary channels)."""
         if not self.is_unitary():
             raise ValueError(
-                "Only unitary channels have CPTP inverses (Lemma 1)"
+                "Only unitary channels have CPTP inverses"
             )
         U_dag = self._kraus[0].conj().T
         return QuantumChannel([U_dag], self._output_dim, self._input_dim)
@@ -131,7 +131,7 @@ class QuantumChannel:
 
     @staticmethod
     def decoherence(dim: int, basis: np.ndarray = None) -> "QuantumChannel":
-        """Decoherence channel in the given basis (Corollary 1).
+        """Decoherence channel in the given basis.
 
         D(ρ) = Σ_i |e_i⟩⟨e_i| ρ |e_i⟩⟨e_i|
         """
@@ -232,15 +232,15 @@ class QFSMorphism:
         return self._channel.is_unitary()
 
     def dagger(self) -> "QFSMorphism":
-        """Dagger (adjoint) of an isomorphism (Definition, Section 9.3).
+        """Dagger (adjoint) of an isomorphism.
 
         (f, Φ)† = (f⁻¹, Φ⁻¹)
-        Only defined for isomorphisms (Lemma 1).
+        Only defined for isomorphisms (f bijective, Φ unitary).
         """
         if not self.is_isomorphism():
             raise ValueError(
                 "Dagger is only defined for isomorphisms "
-                "(f bijective, Φ unitary). See Lemma 1."
+                "(f bijective, Φ unitary)"
             )
         f_inv = {v: k for k, v in self._f.items()}
         channel_inv = self._channel.inverse()
@@ -260,7 +260,7 @@ def identity_morphism(qfs: QuantumFuzzySet) -> QFSMorphism:
 
 def tensor_product_qfs(a: QuantumFuzzySet,
                        b: QuantumFuzzySet) -> QuantumFuzzySet:
-    """Tensor product of QFS objects (Definition 6).
+    """Tensor product of QFS objects.
 
     (X, μ_X) ⊗ (Y, μ_Y) = (X × Y, μ_{X⊗Y})
     where μ_{X⊗Y}(x,y) = μ_X(x) ⊗ μ_Y(y).
@@ -276,7 +276,7 @@ def tensor_product_qfs(a: QuantumFuzzySet,
 
 def tensor_product_morphism(phi: QFSMorphism,
                             psi: QFSMorphism) -> QFSMorphism:
-    """Tensor product of QFS morphisms (Proposition 2).
+    """Tensor product of QFS morphisms.
 
     (f, Φ) ⊗ (g, Ψ) = (f × g, Φ ⊗ Ψ)
     """
@@ -292,15 +292,15 @@ def tensor_product_morphism(phi: QFSMorphism,
     return QFSMorphism(source, target, new_f, new_channel)
 
 
-# --- Frobenius Algebra Detection (Theorem 1) ---
+# --- Classicality Test via Pairwise Commutativity ---
 
 def is_classical(qfs: QuantumFuzzySet,
                   atol: float = 1e-8) -> Tuple[bool, Optional[np.ndarray]]:
     """Test whether a QFS is classical (all sections simultaneously diagonalizable).
 
-    By Proposition 4 in the paper, this holds iff all sections
-    pairwise commute. Returns (bool, basis) where basis is the
-    common eigenbasis if it exists.
+    A QFS is classical iff all sections pairwise commute.
+    Returns (bool, basis) where basis is the common eigenbasis
+    if it exists.
 
     Parameters
     ----------
@@ -351,5 +351,19 @@ def classical_membership_values(qfs: QuantumFuzzySet) -> Dict[str, float]:
     return qfs.decohere().membership_values()
 
 
-# Backward-compatible alias (deprecated name)
-admits_frobenius_algebra = is_classical
+def admits_frobenius_algebra(qfs: QuantumFuzzySet,
+                             atol: float = 1e-8) -> Tuple[bool, Optional[np.ndarray]]:
+    """Legacy alias for ``is_classical``.
+
+    .. deprecated::
+        This function checks classicality via pairwise commutativity
+        and does not construct an internal Frobenius algebra.
+        Use ``is_classical`` instead.
+    """
+    import warnings
+    warnings.warn(
+        "admits_frobenius_algebra is deprecated; use is_classical instead",
+        DeprecationWarning,
+        stacklevel=2,
+    )
+    return is_classical(qfs, atol=atol)

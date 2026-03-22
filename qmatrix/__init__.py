@@ -24,7 +24,7 @@ from .categorical import (
     tensor_product_qfs,
     tensor_product_morphism,
     is_classical,
-    admits_frobenius_algebra,  # backward-compatible alias for is_classical
+    admits_frobenius_algebra,  # deprecated alias for is_classical
     classical_membership_values,
 )
 from .information import (

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Semantic Entanglement: Bell state Q-Matrix (Section 7.3 of the paper).
+Semantic Entanglement: Bell state Q-Matrix.
 
 Demonstrates:
 - Q-Matrix construction from a global entangled state

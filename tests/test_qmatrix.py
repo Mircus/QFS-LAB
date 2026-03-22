@@ -299,7 +299,7 @@ class TestTensorProduct:
 
 class TestFrobeniusAlgebra:
     def test_classical_admits_frobenius(self):
-        """Diagonal states → admits Frobenius (Theorem 1, ⇐)."""
+        """Diagonal states → classical (pairwise commuting)."""
         qfs = QuantumFuzzySet({
             "a": DensityMatrix([[0.7, 0], [0, 0.3]]),
             "b": DensityMatrix([[0.2, 0], [0, 0.8]]),
@@ -310,7 +310,7 @@ class TestFrobeniusAlgebra:
         assert basis is not None
 
     def test_quantum_rejects_frobenius(self):
-        """Non-commuting states → no Frobenius (Theorem 1, ⇒)."""
+        """Non-commuting states → not classical."""
         # These don't commute
         qfs = QuantumFuzzySet({
             "a": DensityMatrix([[0.7, 0.3], [0.3, 0.3]]),

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Cat-Dog-Pet: The running example from the paper (Sections 4 and 9).
+Cat-Dog-Pet: The running example from the paper.
 
 Demonstrates Q-Matrix sections, semantic similarity via fidelity,
-the classicality test (Proposition 4), and decoherence (Proposition 5).
+the pairwise commutativity test for classicality, and classical
+reduction via decoherence.
 """
 
 import numpy as np
@@ -15,7 +16,7 @@ from qmatrix import (
 
 
 def main():
-    # --- Construct the QFS (Section 4.3) ---
+    # --- Construct the QFS ---
     qfs = QuantumFuzzySet({
         "cat": DensityMatrix([[0.7, 0.3], [0.3, 0.3]]),
         "dog": DensityMatrix([[0.4, 0.2], [0.2, 0.6]]),
@@ -46,7 +47,7 @@ def main():
         print(f"  r({label}) = [{r[0]:.3f}, {r[1]:.3f}, {r[2]:.3f}]  "
               f"(|r| = {np.linalg.norm(r):.3f})")
 
-    # --- Semantic similarity via fidelity (Section 7.1) ---
+    # --- Semantic similarity via fidelity ---
     print("\n=== Semantic Similarity (Uhlmann Fidelity) ===\n")
     F_mat, labels = similarity_matrix(qfs)
     for i, li in enumerate(labels):
@@ -61,15 +62,15 @@ def main():
     print(f"  ‖ρ_pet - ½(ρ_cat + ρ_dog)‖ = {diff:.4f}")
     print("  (Nonzero: 'pet' is not the simple equal-weight mixture)")
 
-    # --- Classicality test (Proposition 4) ---
-    print("\n=== Classicality Test (Proposition 4) ===\n")
+    # --- Classicality test (pairwise commutativity) ---
+    print("\n=== Classicality Test (Pairwise Commutativity) ===\n")
     admits, basis = is_classical(qfs)
     print(f"  Sections pairwise commute: {admits}")
     if not admits:
         print("  → Not classical: sections have non-commuting density matrices")
 
-    # --- Decoherence → classical limit (Proposition 5) ---
-    print("\n=== Classical Limit via Decoherence (Proposition 5) ===\n")
+    # --- Decoherence → classical reduction ---
+    print("\n=== Classical Reduction via Decoherence ===\n")
     classical_qfs = qfs.decohere()
     print(f"  Is classical after decoherence: {classical_qfs.is_classical()}")
     print("\n  Classical membership values:")

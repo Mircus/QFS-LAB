@@ -13,10 +13,6 @@ authors = [
     {name = "Mirco A. Mannucci"},
 ]
 keywords = ["quantum", "fuzzy sets", "density matrix", "quantum information", "category theory"]
-
-[project.urls]
-Homepage = "https://github.com/Mircus/QFS-LAB"
-Repository = "https://github.com/Mircus/QFS-LAB"
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
@@ -29,6 +25,10 @@ dependencies = [
     "numpy>=1.22",
     "scipy>=1.8",
 ]
+
+[project.urls]
+Homepage = "https://github.com/Mircus/QFS-LAB"
+Repository = "https://github.com/Mircus/QFS-LAB"
 
 [project.optional-dependencies]
 circuits = ["qiskit>=0.45"]

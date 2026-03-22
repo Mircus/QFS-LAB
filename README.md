@@ -10,16 +10,20 @@ A Python reference implementation accompanying the paper:
 
 This package implements density-matrix-valued fuzzy sets and the Q-Matrix framework—a generalization of classical fuzzy sets where membership values are density matrices rather than numbers in [0,1]. The density matrix extension naturally represents coherence, decoherence, and entanglement effects absent from ordinary scalar-valued fuzzy sets.
 
+The Q-Matrix is implemented here as one global realization model for generating local density-matrix-valued sections.
+
+`qmatrix` is the Python package implementing the QFS / Q-Matrix framework.
+
 **Status: alpha / reference implementation.** This repository accompanies a conceptual/foundational paper. It is intended for illustration and experimentation rather than as a production scientific computing library.
 
 ### Modules
 
-| Module | Contents | Paper section |
-|---|---|---|
-| `qmatrix.core` | `DensityMatrix`, `QuantumFuzzySet`, `QMatrix` | §3–4 |
-| `qmatrix.categorical` | `QuantumChannel`, `QFSMorphism`, classicality tests | §9 |
-| `qmatrix.information` | Fidelity, Holevo information, coherence measures | §7 |
-| `qmatrix.circuits` | Qiskit circuit construction (optional) | §10 |
+| Module | Contents |
+|---|---|
+| `qmatrix.core` | `DensityMatrix`, `QuantumFuzzySet`, `QMatrix` |
+| `qmatrix.categorical` | `QuantumChannel`, `QFSMorphism`, classicality tests |
+| `qmatrix.information` | Fidelity, Holevo information, coherence measures |
+| `qmatrix.circuits` | Qiskit circuit construction (optional) |
 
 ## Installation
 
@@ -34,23 +38,23 @@ pip install -e ".[dev]"      # With pytest
 ```python
 from qmatrix import DensityMatrix, QuantumFuzzySet, fidelity, is_classical
 
-# Define a quantum fuzzy set (Section 4.3)
+# Define a quantum fuzzy set
 qfs = QuantumFuzzySet({
     "cat": DensityMatrix([[0.7, 0.3], [0.3, 0.3]]),
     "dog": DensityMatrix([[0.4, 0.2], [0.2, 0.6]]),
     "pet": DensityMatrix([[0.5, 0.1], [0.1, 0.5]]),
 })
 
-# Semantic similarity via Uhlmann fidelity (Section 7.1)
+# Semantic similarity via Uhlmann fidelity
 print(fidelity(qfs["cat"], qfs["dog"]))   # ≈ 0.890
 print(fidelity(qfs["cat"], qfs["pet"]))   # ≈ 0.899
 print(fidelity(qfs["dog"], qfs["pet"]))   # ≈ 0.978
 
-# Is this classical? (Proposition 4: pairwise commutativity)
+# Classicality test: pairwise commutativity
 admits, basis = is_classical(qfs)
 print(admits)  # False — sections don't commute
 
-# Collapse to classical via decoherence (Proposition 5)
+# Classical reduction via decoherence
 classical = qfs.decohere()
 print(classical.membership_values())  # {'cat': 0.3, 'dog': 0.6, 'pet': 0.5}
 ```
@@ -61,7 +65,7 @@ print(classical.membership_values())  # {'cat': 0.3, 'dog': 0.6, 'pet': 0.5}
 import numpy as np
 from qmatrix import QMatrix
 
-# Bell state Q-Matrix (Section 7.3)
+# Bell state Q-Matrix
 psi = np.array([1, 0, 0, 1], dtype=float) / np.sqrt(2)
 qm = QMatrix.from_pure_state(psi, [2, 2], ["A", "B"])
 
@@ -78,7 +82,7 @@ print(qm.mutual_information("A", "B"))  # 2.0
 ```python
 from qmatrix import QuantumChannel, QFSMorphism, identity_morphism
 
-# A unitary morphism (Section 9)
+# A unitary morphism (Pauli-X bit flip)
 X = np.array([[0, 1], [1, 0]])  # Pauli-X
 channel = QuantumChannel.unitary(X)
 
@@ -99,9 +103,9 @@ m_dag = m.dagger()         # (f⁻¹, Φ⁻¹) — defined for isomorphisms only
 ## Examples
 
 ```bash
-python examples/cat_dog_pet.py           # Running example (Sections 4, 9)
-python examples/semantic_entanglement.py  # Bell state Q-Matrix (Section 7)
-python examples/categorical_structure.py  # Morphisms, dagger, tensor (Section 9)
+python examples/cat_dog_pet.py           # Running example: QFS basics
+python examples/semantic_entanglement.py  # Bell state Q-Matrix
+python examples/categorical_structure.py  # Morphisms, dagger, tensor product
 ```
 
 ## Tests
