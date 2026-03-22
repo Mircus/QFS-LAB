@@ -8,7 +8,7 @@
 
 A Python reference implementation accompanying the paper:
 
-> M. A. Mannucci, *Quantum Fuzzy Sets Revisited: Density Matrices, Decoherence, and the Q-Matrix Framework* (2025)
+> M. A. Mannucci, [*Quantum Fuzzy Sets Revisited: Density Matrices, Decoherence, and the Q-Matrix Framework*](https://www.researchgate.net/publication/403025333_Quantum_Fuzzy_Sets_Revisited_Density_Matrices_Decoherence_and_the_Q-Matrix_Framework) (2026)
 
 ## Overview
 
@@ -124,7 +124,7 @@ pytest tests/ -v  # 40 tests
 @article{mannucci2025qmatrix,
   title={Quantum Fuzzy Sets Revisited: Density Matrices, Decoherence, and the Q-Matrix Framework},
   author={Mannucci, M. A.},
-  year={2025}
+  year={2026}
 }
 ```
 
